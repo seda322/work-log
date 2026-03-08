@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="jobs-list">
+        {% for job in jobs %}
+            <h3>Работа #{{ job.id }}</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название работы</th>
+                        <th>Фамилия и имя ответственного</th>
+                        <th>Продолжительность в часах</th>
+                        <th>Список id команды</th>
+                        <th>Завершена или нет</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>{{ job.job }}</td>
+                        <td>
+                            Фамилия: "{{ job.user.surname }}" <br>
+                            Имя: "{{ job.user.name }}" <br>
+                            ID: {{ job.user.id }}
+                        </td>
+                        <td>{{ job.work_size }}</td>
+                        <td>{{ job.collaborators }}</td>
+                        <td>
+                            {% if job.is_finished %}
+                                Да
+                            {% else %}
+                                Нет
+                            {% endif %}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        {% endfor %}
+    </div>
+{% endblock %}
